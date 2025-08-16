@@ -1,0 +1,208 @@
+:root {
+    --accent: #ff7a45;
+    --accent-2: #ffd36b;
+    --text-dark: #3e2f2f;
+    --text-muted: #5b3e3e;
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background: linear-gradient(135deg, #fef1e6, #ffe0b2, #ffd36b, #ff7a45);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.site-header {
+    text-align: center;
+    padding: 2rem 1rem 1.25rem;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+.site-header h1 { margin-bottom: 1rem; font-weight: 700; color: var(--text-dark); }
+
+#searchInput {
+    width: min(720px,90vw);
+    padding: 0.85rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,0.15);
+    outline: none;
+    box-shadow: var(--shadow);
+    background: #fff;
+    color: var(--text-dark);
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    padding: 2rem 1rem 3rem;
+    width: min(1200px,94vw);
+    margin: 0 auto;
+}
+
+.card {
+    width: 100%;
+    height: 360px;
+    perspective: 1200px;
+    cursor: pointer;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    border-radius: var(--radius);
+}
+.card.show { opacity: 1; transform: translateY(0) scale(1); }
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.4,0.2,0.2,1);
+}
+.card:hover .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Front */
+.card-front {
+    background: linear-gradient(145deg, #ffecd2, #fcb69f);
+    text-align: center;
+}
+.card-front img {
+    width: 90%; height: 60%; object-fit: cover; border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(255,120,69,0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card:hover .card-front img {
+    transform: scale(1.03); box-shadow: 0 12px 35px rgba(255,120,69,0.45);
+}
+.card-front h3 { font-size: 1.4rem; margin: 10px 0; color: var(--text-dark); }
+
+/* Back */
+.card-back {
+    background: linear-gradient(145deg, #f6d365, #fda085);
+    transform: rotateY(180deg);
+    text-align: center;
+    padding: 15px;
+}
+.card-back h4 { color: var(--text-dark); }
+.card-back p { color: var(--text-muted); }
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: 1000;
+}
+.modal[aria-hidden="false"] { opacity: 1; pointer-events: auto; }
+
+.modal-content {
+    width: min(780px,95vw);
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(50px);
+    opacity: 0;
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+.modal[aria-hidden="false"] .modal-content { transform: translateY(0); opacity: 1; }
+
+.modal-header {
+    position: sticky; top: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; padding: 1rem 1.25rem;
+    background: linear-gradient(135deg, #ff7a45, #ffd36b);
+    color: #222;
+    border-bottom: 1px solid #e0e0e0;
+    z-index: 2;
+}
+.modal-header h2 { margin: 0; font-size: 1.4rem; }
+.close { font-size: 1.6rem; line-height: 1; background: transparent; border: none; cursor: pointer; }
+
+.modal-hero img {
+    width: 100%; height: 240px; object-fit: cover; display: block; border-radius: var(--radius);
+}
+.modal-body {
+    padding: 1rem 1.25rem 1.25rem;
+    display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+}
+
+.ingredients ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+.ingredients li {
+    margin: 0.25rem 0;
+    display: flex; justify-content: space-between;
+    font-weight: 500;
+}
+.ingredients li .name { font-weight: 600; }
+.ingredients li .quantity { color: var(--text-muted); }
+
+.timeline {
+    list-style: none; padding: 0; margin: 0; counter-reset: step;
+}
+.timeline li {
+    position: relative; padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+    background: #fff8e7; border-left: 3px solid var(--accent); border-radius: 10px; margin: 0.5rem 0;
+}
+.timeline li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0.6rem; top: 0.7rem;
+    width: 1.5rem; height: 1.5rem;
+    display: grid; place-items: center;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 50%; font-size: 0.85rem; font-weight: 700; color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.modal-actions {
+    padding: 0 1.25rem 1.25rem;
+    display: flex; justify-content: flex-end;
+}
+.btn-primary {
+    border: none; border-radius: 12px; padding: 0.65rem 1rem; font-weight: 600; cursor: pointer;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #222; box-shadow: 0 8px 18px rgba(255,180,60,0.35);
+    transition: transform 0.15s ease, box-shadow 0.25s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-1px); box-shadow: 0 12px 28px rgba(255,180,60,0.45);
+}
+
+@media (min-width: 800px) { .modal-body { grid-template-columns: 0.9fr 1.1fr; } }

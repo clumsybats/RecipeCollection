@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Recipe Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- html2pdf for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>🍴 Siddharth's Recipe Collection</h1>
+    <input id="searchInput" type="text" placeholder="Search recipes or ingredients…" aria-label="Search recipes" />
+  </header>
+
+  <main>
+    <section class="recipe-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Modal -->
+  <div id="recipeModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button class="close" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-hero">
+        <img id="modalImage" alt="" />
+      </div>
+
+      <div class="modal-body">
+        <section class="ingredients">
+          <h3>Ingredients</h3>
+          <ul id="modalIngredients"></ul>
+        </section>
+
+        <section class="steps">
+          <h3>Steps</h3>
+          <ol id="modalSteps" class="timeline"></ol>
+        </section>
+      </div>
+
+      <div class="modal-actions">
+        <button id="downloadPdf" class="btn-primary">Download Recipe PDF</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
